@@ -3,14 +3,6 @@
   var $ = function (s) { return document.querySelector(s); }, all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var eur = function (n) { return new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 }).format(Math.round(n)) + '\u00a0€'; };
 
-  /* Hero: Regler zwischen Sommer und Winter */
-  var sw = $('#sw'), swr = $('#swr');
-  function stelle() {
-    sw.style.setProperty('--p', swr.value + '%');
-    sw.querySelector('.so').style.opacity = swr.value < 28 ? 0 : 1; sw.querySelector('.wt').style.opacity = swr.value > 72 ? 0 : 1;
-  }
-  swr.addEventListener('input', stelle); stelle();
-
   /* Abbaupfad laut BEG EM vom 17.08.2026, Nr. 8.3.1 a und 8.4.4. Maßgeblich ist der Tag des KfW-Antrags. */
   var STUFEN = [
     { bis: '2027-01-31', kgb: 16, max: 28000 },
