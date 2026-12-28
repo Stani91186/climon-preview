@@ -4,6 +4,9 @@
   var foto = box.querySelector('img'), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (ruhig || (navigator.connection && navigator.connection.saveData)) return;
   var c = document.createElement('canvas'), gl = c.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }); if (!gl) return;
+  /* Ohne echte Grafikkarte würde die Animation den Prozessor belasten */
+  var info = gl.getExtension('WEBGL_debug_renderer_info');
+  if (/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return;
   function lade(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
   var VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   var FS = 'precision highp float;varying vec2 v;uniform sampler2D f,d;uniform vec2 s,o,m;uniform float t;' +
