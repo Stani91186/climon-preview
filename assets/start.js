@@ -23,6 +23,8 @@
     if (DANN && DANN.kgb < JETZT.kgb) hinweis.textContent = 'Klimabonus aktuell ' + JETZT.kgb + ' %, ab ' + DANN.ab + (DANN.kgb ? ' nur noch ' + DANN.kgb + ' %' : ' entfällt er');
     else hinweis.hidden = true;
   }
+  var tage = $('#tage'), ende = new Date(JETZT.bis + 'T23:59:59'), rest = Math.ceil((ende - t) / 864e5);
+  if (tage) tage.textContent = !JETZT.kgb ? 'Der Höchstbetrag sinkt alle sechs Monate' : rest < 90 ? 'Noch ' + rest + (rest === 1 ? ' Tag' : ' Tage') + ' mit ' + JETZT.kgb + ' % Klimabonus' : JETZT.kgb + ' % Klimabonus bis ' + ende.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
   all('#stufen tr[data-bis]').forEach(function (r) { r.classList.toggle('now', r.dataset.bis === JETZT.bis); });
 
   function val(id) { var b = $(id + ' [aria-pressed="true"]'); return b ? b.dataset.v : null; }

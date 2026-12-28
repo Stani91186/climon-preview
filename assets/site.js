@@ -47,3 +47,24 @@
   if (lesen() === 'all') marketing();
   else if (braucht && lesen() !== 'necessary') cc.hidden = false;
 })();
+
+/* Rückruf-Fenster und Messpunkte für Anrufe */
+(function () {
+  var d = document, dlg = d.getElementById('rr'), f = d.getElementById('rrF'), g = function (i) { return d.getElementById(i); };
+  d.querySelectorAll('[data-rr]').forEach(function (b) { b.addEventListener('click', function () {
+    if (!dlg.showModal) { location.href = 'tel:+4915224290826'; return; }
+    f.hidden = false; g('rrD').hidden = true; g('rrE').hidden = true; dlg.showModal(); g('rrN').focus();
+  }); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.rx')) dlg.close(); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = g('rrN').value.trim().length < 2 ? ['rrN', 'Bitte Ihren Namen eingeben.'] : g('rrP').value.replace(/\D/g, '').length < 6 ? ['rrP', 'Bitte eine Telefonnummer eingeben.'] : !g('rrO').checked ? ['rrO', 'Bitte stimmen Sie der Verwendung Ihrer Angaben zu.'] : null;
+    ['rrN', 'rrP', 'rrO'].forEach(function (i) { g(i).setAttribute('aria-invalid', String(!!m && m[0] === i)); });
+    var x = g('rrE'), b = g('rrB'); if (m) { x.textContent = m[1]; x.hidden = false; g(m[0]).focus(); return; }
+    var D = new FormData(f); D.append('seite', location.pathname); x.hidden = true; b.disabled = true; b.textContent = 'Wird gesendet …';
+    fetch(f.action, { method: 'POST', body: D }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0;
+      f.reset(); f.hidden = true; g('rrD').hidden = false; g('rrD').querySelector('h2').focus(); window.gtag('event', 'generate_lead', { method: 'rueckruf' });
+    }).catch(function () { x.textContent = 'Das hat gerade nicht geklappt. Bitte rufen Sie uns an: 0152 2429 0826'; x.hidden = false; }).finally(function () { b.disabled = false; b.textContent = 'Rückruf anfordern'; });
+  });
+  d.addEventListener('click', function (e) { var a = e.target.closest('a[href^="tel:"],a[href*="wa.me"]'); if (a) window.gtag('event', a.href.indexOf('tel:') ? 'whatsapp_klick' : 'anruf_klick'); });
+})();
